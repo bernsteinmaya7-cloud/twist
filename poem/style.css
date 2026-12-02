@@ -1,123 +1,90 @@
 body {
-    background-color: #1a1a2e;
+    background-color: #12122b;
     color: white;
     font-family: Arial, sans-serif;
+    direction: rtl;
     text-align: center;
-    overflow: hidden;
+    margin: 0;
+    padding: 40px 20px;
+    overflow-x: hidden;
 }
 
-/* --- שורה 1: נכנסת משמאל בתוך תיבה מעוצבת --- */
-div.line1 {
-    width: 500px;
-    margin: 40px auto 20px auto; /* ממקם את התיבה במרכז הדף */
-    padding: 15px;
-    border: 3px solid #00f5d4;
-    background-color: #16213e;
-    font-size: 26px;
+.poem-container {
+    width: 80%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 30px;
+    border: 3px solid #ff4d6d;
+    background-color: #1e1e3f;
     position: relative;
-    left: -1000px; /* מתחיל מחוץ למסך */
-    animation-name: enter1;
-    animation-duration: 2s;
-    animation-fill-mode: forwards;
-    transition: all 0.5s;
 }
 
-@keyframes enter1 {
-    0%   { left: -1000px; }
-    100% { left: 0px; }
-}
-
-/* --- שורה 2: נכנסת מימין עם הטיה קלה (skewX) --- */
-div.line2 {
-    width: 550px;
-    margin: 20px auto;
-    padding: 15px;
-    border: 3px dashed #fee440;
-    background-color: #0f3460;
-    color: #00f5d4;
-    font-size: 30px;
+.line {
+    font-size: 28px;
     font-weight: bold;
+    margin: 25px 0;
+    padding: 15px;
+    border: 2px solid #4cc9f0;
+    background-color: #25254d;
     position: relative;
-    left: 1000px; /* מתחיל מחוץ למסך */
-    animation-name: enter2;
-    animation-duration: 2s;
-    animation-delay: 2s;
-    animation-fill-mode: forwards;
-    transition: all 0.5s;
+    transition: background-color 0.4s, color 0.4s, border-color 0.4s, font-size 0.4s;
 }
 
-@keyframes enter2 {
-    0%   { left: 1000px; transform: skewX(25deg); }
-    100% { left: 0px; transform: skewX(0deg); }
-}
-
-/* --- שורה 3: גדלה ומסתובבת כמו פיצוץ --- */
-div.line3 {
-    width: 600px;
-    margin: 25px auto;
-    padding: 20px;
-    border: 4px solid #ff4d6d;
-    background-color: #533483;
-    color: #fee440;
-    font-size: 40px;
-    font-weight: bold;
-    position: relative;
-    left: -1500px; /* מתחיל מחוץ למסך */
-    animation-name: enter3;
-    animation-duration: 1.5s;
-    animation-delay: 4s;
-    animation-fill-mode: forwards;
-    transition: all 0.5s;
-}
-
-@keyframes enter3 {
-    0%   { left: 0px; transform: scale(0.1) rotate(-20deg); }
-    60%  { left: 0px; transform: scale(1.2) rotate(10deg); }
-    100% { left: 0px; transform: scale(1) rotate(0deg); }
-}
-
-/* --- שורה 4: עולה מלמטה --- */
-div.line4 {
-    width: 600px;
-    margin: 25px auto;
-    padding: 20px;
-    border: 4px double #00f5d4;
+.line:hover {
     background-color: #ff4d6d;
-    color: white;
-    font-size: 38px;
-    font-weight: bold;
-    position: relative;
-    top: 1000px; /* מתחיל מחוץ למסך מלמטה */
-    animation-name: enter4;
-    animation-duration: 2s;
-    animation-delay: 5.5s;
-    animation-fill-mode: forwards;
-    transition: all 0.5s;
+    color: #12122b;
+    border-color: #ffd166;
+    font-size: 32px;
+    cursor: pointer;
 }
 
-@keyframes enter4 {
-    0%   { top: 1000px; }
-    100% { top: 0px; }
+.line1 {
+    left: -1200px;
+    animation: slideFromLeft 1s forwards;
+    animation-delay: 0.3s;
 }
 
-/* --- אפקט ריחוף עכבר (Transition + Hover) כמו במצגת --- */
-div.line1:hover, div.line2:hover, div.line3:hover, div.line4:hover {
-    transform: scale(1.1);
-    border-radius: 30px;
+.line2 {
+    left: 1200px;
+    animation: slideFromRight 1s forwards;
+    animation-delay: 1.3s;
 }
 
-/* --- אנימציית ספרייט (בדיוק לפי הדוגמה של דורותי במצגת) --- */
+.line3 {
+    left: -1200px;
+    animation: slideFromLeft 1s forwards;
+    animation-delay: 2.3s;
+}
+
+.line4 {
+    left: 1200px;
+    border-color: #ffd166;
+    color: #ffd166;
+    animation: slideFromRight 1s forwards;
+    animation-delay: 3.3s;
+}
+
+@keyframes slideFromLeft {
+    from { left: -1200px; }
+    to   { left: 0px; }
+}
+
+@keyframes slideFromRight {
+    from { left: 1200px; }
+    to   { left: 0px; }
+}
+
+/* --- אנימציית ספרייט ל-5 פריימים של הראפרית הזקנה והחתול --- */
 div.sprite {
-    width: 50px;  /* לשנות לרוחב פריים אחד בתמונה שלך */
-    height: 72px; /* לשנות לגובה התמונה שלך */
-    background: url('sprite-sheet.png') 0 0;
-    position: absolute;
-    top: 520px;
-    left: 50%;
-    animation: walkAnimation 1s steps(10) infinite;
+    width: 240px;
+    height: 450px;
+    background: url('sprite-sheet.png') no-repeat 0px -175px;
+    background-size: 1200px 800px;
+    margin: 20px auto 0 auto;
+    animation: walkAnimation 0.8s steps(5) infinite;
 }
 
 @keyframes walkAnimation {
-    from { background-position: 0px; }
-    to   { background-position: -500px; } /* לשנות לרוחב הכולל של התמונה עם מינוס */
+    from { background-position: 0px -175px; }
+    to   { background-position: -1200px -175px; }
 }
