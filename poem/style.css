@@ -9,7 +9,7 @@ body {
     overflow-x: hidden;
 }
 
-/* עיצוב משותף לכל 4 השורות */
+
 .line1, .line2, .line3, .line4 {
     width: 80%;
     max-width: 550px;
@@ -75,7 +75,7 @@ body {
     to   { left: 0px; }
 }
 
-/* --- הסבתא והחתול מוקטנים בחצי וממוקמים למטה --- */
+
 div.sprite {
     width: 120px;
     height: 225px;
