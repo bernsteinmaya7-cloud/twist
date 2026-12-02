@@ -18,7 +18,7 @@ body {
     font-size: 26px;
     font-weight: bold;
     position: relative;
-    transition: background-color 0.4s, color 0.4s, border-color 0.4s, font-size 0.4s;
+    transition: background-color 0.4s, color 0.4s, border-color 0.4s, font-size 0.4s, left 0.4s;
 }
 
 .line1:hover, .line2:hover, .line3:hover, .line4:hover {
@@ -26,6 +26,7 @@ body {
     color: #12122b;
     border-color: #ffffff;
     font-size: 30px;
+    left: 20px;
     cursor: pointer;
 }
 
