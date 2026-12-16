@@ -1,5 +1,5 @@
-// רשימת 7 החפצים בתרמיל לפי מסמך האמת
-let backpackItems = [
+// רשימת 7 החפצים המקורית
+let allItems = [
   { name: "תפוח אדמה", icon: "🥔", desc: "מיועד לצלייה בתוך גחלי המדורה.", target: "campfire" },
   { name: "צלחת", icon: "🍽️", desc: "מונחת על שולחן הפיקניק להגשה.", target: "table" },
   { name: "מזלג", icon: "🍴", desc: "מונח על שולחן הפיקניק לאכילה.", target: "table" },
@@ -9,46 +9,40 @@ let backpackItems = [
   { name: "כוס", icon: "🥛", desc: "מונחת על שולחן הפיקניק ליד השתייה.", target: "table" }
 ];
 
-// משתנה שסופר כמה חפצים כבר נאספו
+// מערך החפצים שנמצאים כרגע בתוך התרמיל
+let backpackItems = [...allItems];
+
+// משתנה שסופר כמה חפצים נמצאים בחוץ (במדורה ובשולחן)
 let collectedCount = 0;
 
-// פונקציה ראשית שמופעלת בכל לחיצה על התרמיל
+// פונקציה שמוציאה חפץ אקראי מהתרמיל אל המדורה או השולחן
 function pullItemFromBackpack() {
-  // בדיקה האם התרמיל כבר ריק
   if (backpackItems.length === 0) {
-    document.getElementById("status-message").innerHTML = "התרמיל ריק! כל הציוד מסודר, בתיאבון ליד המדורה! 🔥";
+    document.getElementById("status-message").innerHTML = "התרמיל ריק! לחצו על חפץ בחוץ כדי להחזיר אותו לתרמיל.";
     return;
   }
 
-  // בחירת מיקום אקראי מתוך החפצים שנשארו בתרמיל
   let randomIndex = Math.floor(Math.random() * backpackItems.length);
-  
-  // שליפת החפץ והסרתו מתוך מערך התרמיל
   let chosenItem = backpackItems.splice(randomIndex, 1)[0];
 
-  // העלאת מונה החפצים שנאספו ב-1
   collectedCount = collectedCount + 1;
 
-  // הצגת החפץ באזור המתאים (מדורה או שולחן)
   addItemToZone(chosenItem);
-
-  // עדכון המספרים והודעת החיווי על המסך
-  updateStatus(chosenItem);
+  updateStatus(chosenItem, "out");
 }
 
-// פונקציה שיוצרת כרטיסייה לחפץ ומוסיפה אותה למדורה או לשולחן
+// פונקציה שמוסיפה כרטיסיית חפץ לחוץ (עם אפשרות ללחוץ עליה כדי להחזיר לתרמיל)
 function addItemToZone(item) {
   let cardHTML = `
-    <div class="item-card">
+    <div class="item-card" id="card-${item.name}" onclick="returnItemToBackpack('${item.name}')" style="cursor: pointer;" title="לחצו להחזרה לתרמיל">
       <div class="item-icon">${item.icon}</div>
       <div class="item-text">
         <strong>${item.name}</strong>
-        <span>${item.desc}</span>
+        <span>${item.desc} <em>(לחצו להחזרה)</em></span>
       </div>
     </div>
   `;
 
-  // בדיקה לאן החפץ שייך והוספתו לאזור המתאים בדף
   if (item.target === "campfire") {
     document.getElementById("campfire-items").innerHTML += cardHTML;
   } else {
@@ -56,15 +50,60 @@ function addItemToZone(item) {
   }
 }
 
-// פונקציה שמעדכנת את מונה החפצים ואת שורת המצב העליונה
-function updateStatus(item) {
+// פונקציה חדשה: מחזירה חפץ בודד מהמדורה/השולחן בחזרה לתוך התרמיל
+function returnItemToBackpack(itemName) {
+  // מחפשים את החפץ ברשימה המקורית
+  let itemToReturn = allItems.find(item => item.name === itemName);
+
+  // מחזירים אותו למערך של התרמיל
+  backpackItems.push(itemToReturn);
+
+  // מורידים 1 מהמונה
+  collectedCount = collectedCount - 1;
+
+  // מוחקים את הכרטיסייה שלו מהמדורה או מהשולחן
+  let cardElement = document.getElementById("card-" + itemName);
+  if (cardElement) {
+    cardElement.remove();
+  }
+
+  // מחזירים לתרמיל מראה פעיל למקרה שהיה ריק קודם
+  document.getElementById("backpack-box").style.opacity = "1";
+  document.getElementById("backpack-box").style.cursor = "pointer";
+  document.querySelector(".backpack-title").innerHTML = "הוצא חפץ מהתרמיל";
+
+  updateStatus(itemToReturn, "in");
+}
+
+// פונקציה חדשה: מחזירה את כל החפצים בבת אחת לתרמיל
+function resetBackpack() {
+  backpackItems = [...allItems];
+  collectedCount = 0;
+
+  document.getElementById("campfire-items").innerHTML = "";
+  document.getElementById("table-items").innerHTML = "";
+
+  document.getElementById("collected-count").innerHTML = "0";
+  document.getElementById("remaining-count").innerHTML = "7";
+  document.getElementById("status-message").innerHTML = "כל החפצים הוחזרו לתרמיל! מוכנים מחדש.";
+
+  document.getElementById("backpack-box").style.opacity = "1";
+  document.getElementById("backpack-box").style.cursor = "pointer";
+  document.querySelector(".backpack-title").innerHTML = "הוצא חפץ מהתרמיל";
+}
+
+// פונקציה שמעדכנת את המונים ואת שורת המצב
+function updateStatus(item, direction) {
   document.getElementById("collected-count").innerHTML = collectedCount;
   document.getElementById("remaining-count").innerHTML = backpackItems.length;
 
-  let destinationText = (item.target === "campfire") ? "אל אזור המדורה 🔥" : "אל שולחן הפיקניק 🧺";
-  document.getElementById("status-message").innerHTML = "שלפת מהתרמיל: <strong>" + item.name + "</strong> — הועבר " + destinationText;
+  if (direction === "out") {
+    let destinationText = (item.target === "campfire") ? "אל אזור המדורה 🔥" : "אל שולחן הפיקניק 🧺";
+    document.getElementById("status-message").innerHTML = "הוצאת מהתרמיל: <strong>" + item.name + "</strong> — הועבר " + destinationText;
+  } else {
+    document.getElementById("status-message").innerHTML = "החזרת לתרמיל: <strong>" + item.name + "</strong> 🎒";
+  }
 
-  // אם זה היה החפץ האחרון בתרמיל, נשנה את מראה כפתור התרמיל
   if (backpackItems.length === 0) {
     document.getElementById("backpack-box").style.opacity = "0.6";
     document.getElementById("backpack-box").style.cursor = "default";
