@@ -50,24 +50,17 @@ function addItemToZone(item) {
   }
 }
 
-// פונקציה חדשה: מחזירה חפץ בודד מהמדורה/השולחן בחזרה לתוך התרמיל
+// פונקציה שמחזירה חפץ בודד מהמדורה/השולחן בחזרה לתוך התרמיל
 function returnItemToBackpack(itemName) {
-  // מחפשים את החפץ ברשימה המקורית
   let itemToReturn = allItems.find(item => item.name === itemName);
-
-  // מחזירים אותו למערך של התרמיל
   backpackItems.push(itemToReturn);
-
-  // מורידים 1 מהמונה
   collectedCount = collectedCount - 1;
 
-  // מוחקים את הכרטיסייה שלו מהמדורה או מהשולחן
   let cardElement = document.getElementById("card-" + itemName);
   if (cardElement) {
     cardElement.remove();
   }
 
-  // מחזירים לתרמיל מראה פעיל למקרה שהיה ריק קודם
   document.getElementById("backpack-box").style.opacity = "1";
   document.getElementById("backpack-box").style.cursor = "pointer";
   document.querySelector(".backpack-title").innerHTML = "הוצא חפץ מהתרמיל";
@@ -75,7 +68,7 @@ function returnItemToBackpack(itemName) {
   updateStatus(itemToReturn, "in");
 }
 
-// פונקציה חדשה: מחזירה את כל החפצים בבת אחת לתרמיל
+// פונקציה שמחזירה את כל החפצים בבת אחת לתרמיל
 function resetBackpack() {
   backpackItems = [...allItems];
   collectedCount = 0;
