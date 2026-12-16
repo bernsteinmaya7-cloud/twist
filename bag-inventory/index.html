@@ -1,1 +1,60 @@
 
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ארוחת ערב ליד המדורה</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- חלק עליון: כותרת הפרויקט ורקע סיפורי -->
+  <div id="top-header">
+    <h1>🔥 ארוחת ערב ליד המדורה</h1>
+    <p>הלילה ירד על השטח. לחצו על תרמיל המסע כדי לשלוף ציוד צלייה למדורה וכלי הגשה לשולחן הפיקניק.</p>
+  </div>
+
+  <!-- אזור חיווי: שורת מצב -->
+  <div id="status-bar">
+    <span id="status-message">התרמיל מוכן לפריקה! לחצו עליו כדי להוציא חפץ ראשון.</span>
+    <span id="counter-box">נאספו: <strong id="collected-count">0</strong> / 7</span>
+  </div>
+
+  <!-- מבנה המסך המרכזי: 3 אזורים מימין לשמאל -->
+  <div id="main-layout">
+
+    <!-- צד ימין: תרמיל חפצים זמינים -->
+    <div id="backpack-zone" class="zone">
+      <h2>🎒 תרמיל המסע</h2>
+      <p class="zone-subtitle">לחצו על התרמיל לשליפת חפץ אקראי</p>
+      
+      <div id="backpack-box">
+        <div class="big-icon">🎒</div>
+        <div class="backpack-title">הוצא חפץ מהתרמיל</div>
+        <div class="remaining-info">נותרו בתרמיל: <span id="remaining-count">7</span></div>
+      </div>
+    </div>
+
+    <!-- אמצע: אזור המדורה והברבקיו -->
+    <div id="campfire-zone" class="zone">
+      <h2>🔥 אזור המדורה והברבקיו</h2>
+      <p class="zone-subtitle">כאן נצלים התפודים, הסטייק והמרשמלו</p>
+      <div id="campfire-items" class="items-list">
+        <!-- לכאן יתווספו חפצי הצלייה באיטרציה 2 -->
+      </div>
+    </div>
+
+    <!-- צד שמאל: שולחן ההגשה -->
+    <div id="table-zone" class="zone">
+      <h2>🧺 שולחן הפיקניק</h2>
+      <p class="zone-subtitle">כאן מסודרים כלי ההגשה והשתייה</p>
+      <div id="table-items" class="items-list">
+        <!-- לכאן יתווספו כלי השולחן באיטרציה 2 -->
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
