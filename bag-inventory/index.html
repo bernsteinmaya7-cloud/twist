@@ -17,7 +17,7 @@
   <!-- אזור חיווי: שורת מצב -->
   <div id="status-bar">
     <span id="status-message">התרמיל מוכן לפריקה! לחצו עליו כדי להוציא חפץ ראשון.</span>
-    <span id="counter-box">נאספו: <strong id="collected-count">0</strong> / 7</span>
+    <span id="counter-box">בחוץ: <strong id="collected-count">0</strong> / 7</span>
   </div>
 
   <!-- מבנה המסך המרכזי: 3 אזורים מימין לשמאל -->
@@ -28,11 +28,16 @@
       <h2>🎒 תרמיל המסע</h2>
       <p class="zone-subtitle">לחצו על התרמיל לשליפת חפץ אקראי</p>
       
-      <!-- הוספנו כאן onclick שמפעיל את הפונקציה ב-JavaScript -->
+      <!-- תיבת התרמיל הלחיצה -->
       <div id="backpack-box" onclick="pullItemFromBackpack()">
         <div class="big-icon">🎒</div>
         <div class="backpack-title">הוצא חפץ מהתרמיל</div>
         <div class="remaining-info">נותרו בתרמיל: <span id="remaining-count">7</span></div>
+      </div>
+
+      <!-- כפתור להחזרת כל החפצים לתרמיל -->
+      <div onclick="resetBackpack()" style="margin-top: 15px; padding: 10px; background-color: #593322; border-radius: 8px; text-align: center; cursor: pointer; font-size: 14px; color: #ffe8d6;">
+        🔄 החזר את כל החפצים לתרמיל
       </div>
     </div>
 
