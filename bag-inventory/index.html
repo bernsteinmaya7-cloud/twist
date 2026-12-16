@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -29,7 +28,8 @@
       <h2>🎒 תרמיל המסע</h2>
       <p class="zone-subtitle">לחצו על התרמיל לשליפת חפץ אקראי</p>
       
-      <div id="backpack-box">
+      <!-- הוספנו כאן onclick שמפעיל את הפונקציה ב-JavaScript -->
+      <div id="backpack-box" onclick="pullItemFromBackpack()">
         <div class="big-icon">🎒</div>
         <div class="backpack-title">הוצא חפץ מהתרמיל</div>
         <div class="remaining-info">נותרו בתרמיל: <span id="remaining-count">7</span></div>
@@ -41,7 +41,7 @@
       <h2>🔥 אזור המדורה והברבקיו</h2>
       <p class="zone-subtitle">כאן נצלים התפודים, הסטייק והמרשמלו</p>
       <div id="campfire-items" class="items-list">
-        <!-- לכאן יתווספו חפצי הצלייה באיטרציה 2 -->
+        <!-- לכאן יתווספו חפצי הצלייה -->
       </div>
     </div>
 
@@ -50,11 +50,13 @@
       <h2>🧺 שולחן הפיקניק</h2>
       <p class="zone-subtitle">כאן מסודרים כלי ההגשה והשתייה</p>
       <div id="table-items" class="items-list">
-        <!-- לכאן יתווספו כלי השולחן באיטרציה 2 -->
+        <!-- לכאן יתווספו כלי השולחן -->
       </div>
     </div>
 
   </div>
 
+  <!-- חיבור קובץ ה-JavaScript -->
+  <script src="script.js"></script>
 </body>
 </html>
