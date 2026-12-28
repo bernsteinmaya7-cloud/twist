@@ -4,37 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>גביע האש | טורניר הקוסמים המשולש</title>
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
-  <!-- מסך כניסה מכושף: שרביט ששולח קסם לינשוף -->
+  <!-- מסך כניסה חשוך עם השרביט והקסם -->
   <div id="intro-screen" class="intro-screen">
-    <div class="sparkles">
-      <span class="sparkle s1"></span>
-      <span class="sparkle s2"></span>
-      <span class="sparkle s3"></span>
-      <span class="sparkle s4"></span>
-      <span class="sparkle s5"></span>
-      <span class="sparkle s6"></span>
-    </div>
+    <!-- הבזק אור קסום מתרחב -->
+    <div id="magic-flash" class="magic-flash"></div>
 
     <div class="intro-content">
       <div class="intro-title" dir="ltr">THE GOBLET OF FIRE</div>
-      <p class="intro-subtitle">לחץ/י על השרביט כדי להעיר את הינשוף ולהיכנס לאולם</p>
+      <p class="intro-subtitle">לחץ/י על השרביט כדי להדליק את האולם ולהיכנס</p>
 
-      <div class="magic-stage">
-        <button id="start-btn" class="wand-actor" aria-label="הנף את השרביט">
-          <span class="wand-emoji">🪄</span>
-          <span class="wand-hint">לחץ/י כאן</span>
-        </button>
-
-        <div id="magic-bolt" class="magic-bolt"></div>
-
-        <div id="owl-actor" class="owl-actor" aria-label="ינשוף">
-          <span class="owl-emoji">🦉</span>
-        </div>
-      </div>
+      <button id="start-btn" class="wand-btn-wrapper" aria-label="הקש על השרביט להפעלת הקסם">
+        <img src="wand.png" alt="שרביט קסמים" class="wand-img">
+        <span class="wand-sparkle"></span>
+      </button>
     </div>
   </div>
 
@@ -68,80 +54,4 @@
     </button>
   </main>
 
-  <!-- חלונית הקלף שנפתחת בלחיצה על הפתק -->
-  <div id="note-modal" class="modal hidden" role="dialog" aria-modal="true">
-    <div class="parchment">
-      <button id="close-note-btn" class="close-btn" aria-label="סגור">✕</button>
-
-      <h1 class="note-title">ברכות!</h1>
-      <p class="note-text">
-        נבחרת להשתתף בטורניר גביע האש.
-        <br>
-        מרגע שהאש הוציאה את שמך, אין דרך חזרה.
-      </p>
-
-      <div class="clue-box">
-        <p class="clue-heading">המשימה הראשונה:</p>
-        <p class="clue-text">
-          ״מה ששומר על הזהב עלול לנשוף אש״
-          <br>
-          מצא\י את הדרך לגנוב את הביצה מבלי להישרף.
-        </p>
-      </div>
-
-      <a href="screen2.html" class="btn-continue">
-        המשך למשימה הראשונה ←
-      </a>
-    </div>
-  </div>
-
-  <script>
-    const introScreen = document.getElementById('intro-screen');
-    const startBtn = document.getElementById('start-btn');
-    const magicBolt = document.getElementById('magic-bolt');
-    const owlActor = document.getElementById('owl-actor');
-    const openBtn = document.getElementById('open-note-btn');
-    const closeBtn = document.getElementById('close-note-btn');
-    const modal = document.getElementById('note-modal');
-    const bgMusic = document.getElementById('bg-music');
-    const musicBtn = document.getElementById('music-toggle');
-
-    bgMusic.volume = 0.4; // עוצמה נעימה (40%)
-    let isPlaying = false;
-    let userMuted = false; // זוכר אם המשתמש השתיק את המוזיקה במכוון
-
-    function startMusic() {
-      bgMusic.play().then(() => {
-        musicBtn.textContent = '🔊 מוזיקה';
-        isPlaying = true;
-        userMuted = false;
-      }).catch(() => {});
-    }
-
-    // לחיצה על השרביט: הנפה -> קסם -> ינשוף -> פתיחת המסך + מוזיקה
-    startBtn.addEventListener('click', () => {
-      if (startBtn.classList.contains('casting')) return; // מונע לחיצה כפולה
-
-      startMusic();
-      startBtn.classList.add('casting');
-      magicBolt.classList.add('shoot');
-
-      // כשהקסם פוגע בינשוף
-      setTimeout(() => {
-        owlActor.classList.add('awake');
-      }, 450);
-
-      // חשיפת האולם הגדול
-      setTimeout(() => {
-        introScreen.classList.add('fade-out');
-        setTimeout(() => {
-          introScreen.style.display = 'none';
-        }, 900);
-      }, 1150);
-    });
-
-    function toggleMusic() {
-      if (isPlaying) {
-        bgMusic.pause();
-        musicBtn.textContent = '🔇 מוזיקה';
-        isPlaying =
+  <!-- חלונית הקלף שנפתחת בלחיצה על הפ
