@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>גביע האש | טורניר הקוסמים המשולש</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -13,7 +13,7 @@
     <source src="bg.mp4" type="video/mp4">
   </video>
 
-  <!-- שכבת הצללה עדינה מאוד כדי שהאולם והאש יבלטו -->
+  <!-- שכבת הצללה עדינה -->
   <div class="bg-overlay"></div>
 
   <!-- סרגל עליון שקוף -->
@@ -57,12 +57,13 @@
     </div>
   </div>
 
-  <!-- סרגל תחתון עדין: Inventory -->
+  <!-- סרגל תחתון: מעקב רמזים למסך הנוכחי -->
   <footer class="inventory-bar">
-    <div class="inventory-title">תיק הקוסם (0/2)</div>
+    <div id="clues-counter" class="inventory-title">
+      רמזים שנותרו למצוא: <span id="clues-left">1</span>
+    </div>
     <div class="inventory-slots">
-      <div class="slot empty">ביצת הזהב</div>
-      <div class="slot empty">רמז המצולות</div>
+      <div id="clue-slot-1" class="slot empty">רמז מגביע האש</div>
     </div>
   </footer>
 
@@ -70,16 +71,28 @@
     const openBtn = document.getElementById('open-note-btn');
     const closeBtn = document.getElementById('close-note-btn');
     const modal = document.getElementById('note-modal');
+    const cluesLeftEl = document.getElementById('clues-left');
+    const clueSlot1 = document.getElementById('clue-slot-1');
+
+    let clueFound = false;
 
     openBtn.addEventListener('click', () => {
       modal.classList.remove('hidden');
+
+      // עדכון הספירה רק בפעם הראשונה שמוצאים את הרמז
+      if (!clueFound) {
+        clueFound = true;
+        cluesLeftEl.textContent = '0';
+        clueSlot1.textContent = '✓ הפתק נמצא';
+        clueSlot1.classList.remove('empty');
+        clueSlot1.classList.add('found');
+      }
     });
 
     closeBtn.addEventListener('click', () => {
       modal.classList.add('hidden');
     });
 
-    // סגירה בלחיצה על הרקע הכהה מחוץ לקלף
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         modal.classList.add('hidden');
