@@ -4,20 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>גביע האש | טורניר הקוסמים המשולש</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
-  <!-- רקע אנימציה: גיצי אש כחולה עולים מגביע האש -->
-  <div class="fire-bg">
-    <div class="ember e1"></div>
-    <div class="ember e2"></div>
-    <div class="ember e3"></div>
-    <div class="ember e4"></div>
-    <div class="ember e5"></div>
-    <div class="ember e6"></div>
-    <div class="ember e7"></div>
-  </div>
+  <!-- סרטון רקע בלופ -->
+  <video class="bg-video" autoplay loop muted playsinline>
+    <source src="bg.mp4" type="video/mp4">
+  </video>
+
+  <!-- שכבת הצללה עדינה מאוד כדי שהאולם והאש יבלטו -->
+  <div class="bg-overlay"></div>
 
   <!-- סרגל עליון שקוף -->
   <header class="top-bar">
@@ -25,21 +22,40 @@
     <div class="progress-badge" dir="ltr">1 / 4</div>
   </header>
 
-  <!-- תוכן מרחף ישירות על הרקע (ללא בלוק) -->
-  <main class="hero-content">
-    <p class="stage-label">01 — האולם הגדול</p>
-    <h1 class="kinetic-title">השם שלך עלה מן האש</h1>
-
-    <p class="story-intro">
-      גביע האש פלט פתק נוסף לאחר שנבחרו המתחרים. על הפתק מופיע שמך.
-      <br>
-      למרות שמעולם לא נרשמת לתחרות — אין דרך חזרה. עלייך לשרוד את שלוש המשימות.
-    </p>
-
-    <a href="screen2.html" class="btn-fire">
-      היכנס/י למשימה הראשונה
-    </a>
+  <!-- כפתור/פתק לחיץ שמרחף על המסך -->
+  <main class="scene">
+    <button id="open-note-btn" class="floating-note" aria-label="פתח את הפתק">
+      <span class="note-icon">📜</span>
+      <span class="note-label">לחץ/י לקריאת הפתק</span>
+    </button>
   </main>
+
+  <!-- חלונית הקלף שנפתחת בלחיצה על הפתק -->
+  <div id="note-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="parchment">
+      <button id="close-note-btn" class="close-btn" aria-label="סגור">✕</button>
+
+      <h1 class="note-title">ברכות!</h1>
+      <p class="note-text">
+        נבחרת להשתתף בטורניר גביע האש.
+        <br>
+        מרגע שהאש פלטה את שמך, אין דרך חזרה.
+      </p>
+
+      <div class="clue-box">
+        <p class="clue-heading">המשימה הראשונה:</p>
+        <p class="clue-text">
+          ״מה ששומר על הזהב עלול לנשוף אש״.
+          <br>
+          מצא\י את הדרך לגנוב את הביצה מבלי להישרף.
+        </p>
+      </div>
+
+      <a href="screen2.html" class="btn-continue">
+        המשך למשימה הראשונה ←
+      </a>
+    </div>
+  </div>
 
   <!-- סרגל תחתון עדין: Inventory -->
   <footer class="inventory-bar">
@@ -49,6 +65,27 @@
       <div class="slot empty">רמז המצולות</div>
     </div>
   </footer>
+
+  <script>
+    const openBtn = document.getElementById('open-note-btn');
+    const closeBtn = document.getElementById('close-note-btn');
+    const modal = document.getElementById('note-modal');
+
+    openBtn.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    // סגירה בלחיצה על הרקע הכהה מחוץ לקלף
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+      }
+    });
+  </script>
 
 </body>
 </html>
