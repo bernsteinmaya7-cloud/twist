@@ -1,1 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מה הקטע? | חדר בריחה</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <!-- רקע מונפש (לא אינטראקטיבי) -->
+  <div class="grid-bg"></div>
+  <div class="scanline"></div>
+
+  <!-- קובץ הסאונד המקומי -->
+  <audio id="kimmunicator-sound" src="kim-alert.mp3" preload="auto"></audio>
+
+  <!-- מסגרת הקימיוניקייטור המרכזית -->
+  <main class="kimmunicator">
+    <div class="status-bar">
+      <span class="dot"></span>
+      <span>חיבור מוצפן // שידור חי</span>
+    </div>
+
+    <div class="screen">
+      <p class="alert-text">⚠ התראה נכנסת</p>
+      <h1 class="kinetic-title">מה הקטע?!</h1>
+      <p class="story-intro">
+        ד״ר דראקן ושייגו פרצו למערכת המרכזית.
+        יש לך מעט זמן לאסוף את הגאדג׳טים, לפצח את הקוד ולעצור אותם.
+      </p>
+
+      <div class="actions">
+        <button id="play-sound-btn" class="btn secondary">
+          🔊 השמע התראה
+        </button>
+        <a href="page2.html" class="btn primary">
+          קבל משימה ←
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const sound = document.getElementById('kimmunicator-sound');
+    const soundBtn = document.getElementById('play-sound-btn');
+
+    // ניגון בלחיצה על כפתור ההתראה
+    soundBtn.addEventListener('click', () => {
+      sound.currentTime = 0;
+      sound.play();
+    });
+
+    // ניסיון לניגון אוטומטי (יעבוד רק אם הדפדפן מאפשר)
+    window.addEventListener('load', () => {
+      sound.play().catch(() => {
+        console.log('הדפדפן חסם ניגון אוטומטי - יש ללחוץ על כפתור השמע.');
+      });
+    });
+  </script>
+
+</body>
+</html>
