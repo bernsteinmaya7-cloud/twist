@@ -77,4 +77,45 @@
     let userMuted = false; // זוכר אם המשתמש השתיק את המוזיקה במכוון
 
     function toggleMusic() {
-      if (
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.textContent = '🔇 מוזיקה';
+        isPlaying = false;
+        userMuted = true;
+      } else {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '🔊 מוזיקה';
+          isPlaying = true;
+          userMuted = false;
+        }).catch(() => {});
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    openBtn.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+
+      // הפעלה אוטומטית רק אם המוזיקה עדיין לא פעלה והמשתמש לא השתיק אותה
+      if (!isPlaying && !userMuted) {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '🔊 מוזיקה';
+          isPlaying = true;
+        }).catch(() => {});
+      }
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    // סגירה בלחיצה על הרקע הכהה מחוץ לקלף
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>
