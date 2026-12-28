@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>גביע האש | טורניר הקוסמים המשולש</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -74,45 +74,7 @@
 
     bgMusic.volume = 0.4; // עוצמה נעימה (40%)
     let isPlaying = false;
+    let userMuted = false; // זוכר אם המשתמש השתיק את המוזיקה במכוון
 
     function toggleMusic() {
-      if (isPlaying) {
-        bgMusic.pause();
-        musicBtn.textContent = '🔇 מוזיקה';
-        isPlaying = false;
-      } else {
-        bgMusic.play().then(() => {
-          musicBtn.textContent = '🔊 מוזיקה';
-          isPlaying = true;
-        }).catch(() => {});
-      }
-    }
-
-    musicBtn.addEventListener('click', toggleMusic);
-
-    openBtn.addEventListener('click', () => {
-      modal.classList.remove('hidden');
-
-      // הפעלת מוזיקה אוטומטית בלחיצה הראשונה על הפתק
-      if (!isPlaying) {
-        bgMusic.play().then(() => {
-          musicBtn.textContent = '🔊 מוזיקה';
-          isPlaying = true;
-        }).catch(() => {});
-      }
-    });
-
-    closeBtn.addEventListener('click', () => {
-      modal.classList.add('hidden');
-    });
-
-    // סגירה בלחיצה על הרקע הכהה מחוץ לקלף
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        modal.classList.add('hidden');
-      }
-    });
-  </script>
-
-</body>
-</html>
+      if (
