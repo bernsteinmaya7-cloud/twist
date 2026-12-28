@@ -3,57 +3,50 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hogwarts – The Secret Admission Test</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <title>גביע האש | טורניר הקוסמים המשולש</title>
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
-  <!-- שכבת רקע חשוכה מעל התמונה -->
-  <div class="bg-overlay"></div>
-
-  <!-- רקע אנימציה לא אינטראקטיבי: נצנוצי קסם -->
-  <div class="magic-bg">
-    <div class="spark s1"></div>
-    <div class="spark s2"></div>
-    <div class="spark s3"></div>
-    <div class="spark s4"></div>
-    <div class="spark s5"></div>
-    <div class="spark s6"></div>
+  <!-- רקע אנימציה: גיצי אש כחולה עולים מגביע האש -->
+  <div class="fire-bg">
+    <div class="ember e1"></div>
+    <div class="ember e2"></div>
+    <div class="ember e3"></div>
+    <div class="ember e4"></div>
+    <div class="ember e5"></div>
+    <div class="ember e6"></div>
+    <div class="ember e7"></div>
   </div>
 
-  <!-- סרגל עליון קבוע -->
+  <!-- סרגל עליון שקוף -->
   <header class="top-bar">
-    <div class="game-title">Hogwarts – The Secret Admission Test</div>
-    <div class="progress-badge">1 / 4</div>
+    <div class="game-title" dir="ltr">THE GOBLET OF FIRE</div>
+    <div class="progress-badge" dir="ltr">1 / 4</div>
   </header>
 
-  <!-- מסך מרכזי: ההזמנה -->
-  <main class="invitation-card">
-    <p class="stage-label">01 – The Invitation</p>
-    <h1 class="kinetic-title">המכתב המסתורי</h1>
-
-    <p class="magic-quote">
-      "Dear Future Witch or Wizard... Your journey begins now."
-    </p>
+  <!-- תוכן מרחף ישירות על הרקע (ללא בלוק) -->
+  <main class="hero-content">
+    <p class="stage-label">01 — האולם הגדול</p>
+    <h1 class="kinetic-title">השם שלך עלה מן האש</h1>
 
     <p class="story-intro">
-      קיבלת מכתב מסתורי מהוגוורטס. לפני שתוכלי להתקבל לבית הספר לכישוף ולקוסמות,
-      עלייך לעבור ארבעה מבחנים סודיים שהשאירו המייסדים ולהוכיח שאת ראויה.
+      גביע האש פלט פתק נוסף לאחר שנבחרו המתחרים. על הפתק מופיע שמך.
+      <br>
+      למרות שמעולם לא נרשמת לתחרות — אין דרך חזרה. עלייך לשרוד את שלוש המשימות.
     </p>
 
-    <div class="actions">
-      <a href="screen2.html" class="btn-magic">
-        ✨ START YOUR JOURNEY
-      </a>
-    </div>
+    <a href="screen2.html" class="btn-fire">
+      היכנס/י למשימה הראשונה
+    </a>
   </main>
 
-  <!-- סרגל תחתון קבוע: Inventory -->
+  <!-- סרגל תחתון עדין: Inventory -->
   <footer class="inventory-bar">
-    <div class="inventory-title">🎒 התיק הקסום שלי (0 חפצים)</div>
+    <div class="inventory-title">תיק הקוסם (0/2)</div>
     <div class="inventory-slots">
-      <div class="slot empty">מפתח הזהב (נעול)</div>
-      <div class="slot empty">ספר הלחשים (נעול)</div>
+      <div class="slot empty">ביצת הזהב</div>
+      <div class="slot empty">רמז המצולות</div>
     </div>
   </footer>
 
