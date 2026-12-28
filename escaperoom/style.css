@@ -5,9 +5,9 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  background-color: #090d10;
-  color: #e8ffe8;
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at top, #1b2238 0%, #0b0d17 70%, #05060a 100%);
+  color: #f5ebd6;
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -16,148 +16,122 @@ body {
   position: relative;
 }
 
-/* רקע רשת ירוקה שזזה לאט */
-.grid-bg {
+/* רקע נצנוצי קסם מרחפים */
+.magic-bg {
   position: fixed;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(57, 255, 20, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(57, 255, 20, 0.08) 1px, transparent 1px);
-  background-size: 40px 40px;
-  animation: moveGrid 12s linear infinite;
   z-index: 0;
+  pointer-events: none;
 }
 
-@keyframes moveGrid {
-  from { background-position: 0 0; }
-  to { background-position: 0 40px; }
+.spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #f2c94c;
+  border-radius: 50%;
+  box-shadow: 0 0 12px 3px rgba(242, 201, 76, 0.7);
+  animation: floatUp 8s infinite ease-in-out;
+  opacity: 0;
 }
 
-/* פס סריקה עדין */
-.scanline {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 4px;
-  background: rgba(57, 255, 20, 0.35);
-  box-shadow: 0 0 18px #39ff14;
-  animation: scan 5s linear infinite;
-  z-index: 1;
+.spark1 { left: 15%; bottom: -10px; animation-delay: 0s; animation-duration: 9s; }
+.spark2 { left: 32%; bottom: -10px; animation-delay: 2s; animation-duration: 7s; width: 4px; height: 4px; }
+.spark3 { left: 55%; bottom: -10px; animation-delay: 4s; animation-duration: 10s; }
+.spark4 { left: 72%; bottom: -10px; animation-delay: 1s; animation-duration: 8s; width: 5px; height: 5px; }
+.spark5 { left: 85%; bottom: -10px; animation-delay: 3.5s; animation-duration: 11s; }
+.spark6 { left: 42%; bottom: -10px; animation-delay: 5s; animation-duration: 6.5s; width: 4px; height: 4px; }
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-105vh) scale(1.2);
+    opacity: 0;
+  }
 }
 
-@keyframes scan {
-  from { top: -10px; }
-  to { top: 100vh; }
-}
-
-/* תיבת הקימיוניקייטור */
-.kimmunicator {
+/* כרטיס הכניסה המרכזי */
+.hogwarts-card {
   position: relative;
   z-index: 2;
   width: 90%;
-  max-width: 560px;
-  background: #141a1e;
-  border: 3px solid #39ff14;
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 0 30px rgba(57, 255, 20, 0.25);
-}
-
-.status-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: #8cff78;
-  margin-bottom: 16px;
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  background-color: #39ff14;
-  border-radius: 50%;
-  animation: blink 1s infinite;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
-}
-
-.screen {
-  background: #0b140d;
-  border: 1px solid rgba(57, 255, 20, 0.4);
-  border-radius: 12px;
-  padding: 32px 24px;
+  max-width: 580px;
+  background: rgba(15, 19, 34, 0.88);
+  border: 2px solid #d4af37;
+  border-radius: 16px;
+  padding: 40px 32px;
   text-align: center;
+  box-shadow:
+    0 0 35px rgba(212, 175, 55, 0.2),
+    inset 0 0 25px rgba(0, 0, 0, 0.6);
 }
 
-.alert-text {
-  color: #ff4f79;
-  font-weight: bold;
+.time-badge {
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: #f2c94c;
   letter-spacing: 1px;
-  margin-bottom: 12px;
-  animation: pulse 1.4s infinite;
+  margin-bottom: 14px;
+  opacity: 0.9;
 }
 
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.06); opacity: 0.7; }
-}
-
-/* טיפוגרפיה קינטית */
+/* טיפוגרפיה קינטית: זוהר וריחוף עדין */
 .kinetic-title {
   font-size: 2.6rem;
-  color: #39ff14;
-  margin-bottom: 18px;
-  text-shadow: 0 0 12px rgba(57, 255, 20, 0.6);
-  animation: glitchFloat 3s ease-in-out infinite;
+  color: #f7dc6f;
+  margin-bottom: 20px;
+  text-shadow: 0 0 18px rgba(242, 201, 76, 0.6);
+  animation: lumosGlow 3s ease-in-out infinite;
 }
 
-@keyframes glitchFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+@keyframes lumosGlow {
+  0%, 100% {
+    text-shadow: 0 0 12px rgba(242, 201, 76, 0.45);
+    transform: translateY(0);
+  }
+  50% {
+    text-shadow: 0 0 28px rgba(247, 220, 111, 0.95);
+    transform: translateY(-4px);
+  }
 }
 
 .story-intro {
+  font-family: system-ui, -apple-system, sans-serif;
   font-size: 1.05rem;
-  line-height: 1.6;
-  color: #d6f5d6;
-  margin-bottom: 28px;
+  line-height: 1.75;
+  color: #e6dfd1;
+  margin-bottom: 32px;
 }
 
 .actions {
   display: flex;
   justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
 }
 
-.btn {
-  padding: 12px 22px;
-  border-radius: 10px;
-  font-size: 1rem;
+.btn-magic {
+  display: inline-block;
+  font-family: system-ui, sans-serif;
+  font-size: 1.05rem;
   font-weight: bold;
   text-decoration: none;
-  cursor: pointer;
-  border: none;
-  transition: transform 0.2s, box-shadow 0.2s;
+  color: #0b0d17;
+  background: linear-gradient(135deg, #f7dc6f, #d4af37);
+  padding: 13px 30px;
+  border-radius: 30px;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.45);
+  transition: transform 0.25s, box-shadow 0.25s;
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn.primary {
-  background: #39ff14;
-  color: #090d10;
-  box-shadow: 0 0 15px rgba(57, 255, 20, 0.4);
-}
-
-.btn.secondary {
-  background: transparent;
-  color: #39ff14;
-  border: 2px solid #39ff14;
+.btn-magic:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 30px rgba(247, 220, 111, 0.8);
 }
