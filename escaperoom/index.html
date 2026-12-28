@@ -4,25 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>גביע האש | טורניר הקוסמים המשולש</title>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
-
-  <!-- מסך כניסה חשוך עם השרביט והקסם -->
-  <div id="intro-screen" class="intro-screen">
-    <!-- הבזק אור קסום מתרחב -->
-    <div id="magic-flash" class="magic-flash"></div>
-
-    <div class="intro-content">
-      <div class="intro-title" dir="ltr">THE GOBLET OF FIRE</div>
-      <p class="intro-subtitle">לחץ/י על השרביט כדי להדליק את האולם ולהיכנס</p>
-
-      <button id="start-btn" class="wand-btn-wrapper" aria-label="הקש על השרביט להפעלת הקסם">
-        <img src="wand.png" alt="שרביט קסמים" class="wand-img">
-        <span class="wand-sparkle"></span>
-      </button>
-    </div>
-  </div>
 
   <!-- סרטון רקע בלופ -->
   <video class="bg-video" autoplay loop muted playsinline>
@@ -54,4 +38,84 @@
     </button>
   </main>
 
-  <!-- חלונית הקלף שנפתחת בלחיצה על הפ
+  <!-- חלונית הקלף שנפתחת בלחיצה על הפתק -->
+  <div id="note-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="parchment">
+      <button id="close-note-btn" class="close-btn" aria-label="סגור">✕</button>
+
+      <h1 class="note-title">ברכות!</h1>
+      <p class="note-text">
+        נבחרת להשתתף בטורניר גביע האש.
+        <br>
+        מרגע שהאש הוציאה את שמך, אין דרך חזרה.
+      </p>
+
+      <div class="clue-box">
+        <p class="clue-heading">המשימה הראשונה:</p>
+        <p class="clue-text">
+          ״מה ששומר על הזהב עלול לנשוף אש״
+          <br>
+          מצא\י את הדרך לגנוב את הביצה מבלי להישרף.
+        </p>
+      </div>
+
+      <a href="screen2.html" class="btn-continue">
+        המשך למשימה הראשונה ←
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('open-note-btn');
+    const closeBtn = document.getElementById('close-note-btn');
+    const modal = document.getElementById('note-modal');
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+
+    bgMusic.volume = 0.4; // עוצמה נעימה (40%)
+    let isPlaying = false;
+    let userMuted = false; // זוכר אם המשתמש השתיק את המוזיקה במכוון
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.textContent = '🔇 מוזיקה';
+        isPlaying = false;
+        userMuted = true;
+      } else {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '🔊 מוזיקה';
+          isPlaying = true;
+          userMuted = false;
+        }).catch(() => {});
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    openBtn.addEventListener('click', () => {
+      modal.classList.remove('hidden');
+
+      // הפעלה אוטומטית רק אם המוזיקה עדיין לא פעלה והמשתמש לא השתיק אותה
+      if (!isPlaying && !userMuted) {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '🔊 מוזיקה';
+          isPlaying = true;
+        }).catch(() => {});
+      }
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    // סגירה בלחיצה על הרקע הכהה מחוץ לקלף
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+      }
+    });
+  </script>
+
+</body>
+</html>
