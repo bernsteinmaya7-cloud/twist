@@ -3,39 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>הבריחה מחדר הנחיצות | חדר בריחה</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Hogwarts – The Secret Admission Test</title>
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
-  <!-- רקע אנימציה לא אינטראקטיבי: כוכבים ונצנוצי קסם -->
+  <!-- שכבת רקע חשוכה מעל התמונה -->
+  <div class="bg-overlay"></div>
+
+  <!-- רקע אנימציה לא אינטראקטיבי: נצנוצי קסם -->
   <div class="magic-bg">
-    <div class="spark spark1"></div>
-    <div class="spark spark2"></div>
-    <div class="spark spark3"></div>
-    <div class="spark spark4"></div>
-    <div class="spark spark5"></div>
-    <div class="spark spark6"></div>
+    <div class="spark s1"></div>
+    <div class="spark s2"></div>
+    <div class="spark s3"></div>
+    <div class="spark s4"></div>
+    <div class="spark s5"></div>
+    <div class="spark s6"></div>
   </div>
 
-  <!-- מסגרת המכתב / הכניסה המרכזית -->
-  <main class="hogwarts-card">
-    <p class="time-badge">00:07 // לאחר כיבוי אורות</p>
-    <h1 class="kinetic-title">הבריחה מחדר הנחיצות</h1>
+  <!-- סרגל עליון קבוע -->
+  <header class="top-bar">
+    <div class="game-title">Hogwarts – The Secret Admission Test</div>
+    <div class="progress-badge">1 / 4</div>
+  </header>
+
+  <!-- מסך מרכזי: ההזמנה -->
+  <main class="invitation-card">
+    <p class="stage-label">01 – The Invitation</p>
+    <h1 class="kinetic-title">המכתב המסתורי</h1>
+
+    <p class="magic-quote">
+      "Dear Future Witch or Wizard... Your journey begins now."
+    </p>
 
     <p class="story-intro">
-      ננעלת בטעות בתוך חדר הנחיצות אחרי כיבוי אורות.
-      צעדיו של פילץ׳ ויללות הגברת נוריס מתקרבים למסדרון.
-      <br>
-      מצא/י את השרביט, פתח/י את הדלת המכושפת וצא/י לפני שיגלה אותך!
+      קיבלת מכתב מסתורי מהוגוורטס. לפני שתוכלי להתקבל לבית הספר לכישוף ולקוסמות,
+      עלייך לעבור ארבעה מבחנים סודיים שהשאירו המייסדים ולהוכיח שאת ראויה.
     </p>
 
     <div class="actions">
-      <a href="page2.html" class="btn-magic">
-        ✨ התחל בריחה
+      <a href="screen2.html" class="btn-magic">
+        ✨ START YOUR JOURNEY
       </a>
     </div>
   </main>
+
+  <!-- סרגל תחתון קבוע: Inventory -->
+  <footer class="inventory-bar">
+    <div class="inventory-title">🎒 התיק הקסום שלי (0 חפצים)</div>
+    <div class="inventory-slots">
+      <div class="slot empty">מפתח הזהב (נעול)</div>
+      <div class="slot empty">ספר הלחשים (נעול)</div>
+    </div>
+  </footer>
 
 </body>
 </html>
