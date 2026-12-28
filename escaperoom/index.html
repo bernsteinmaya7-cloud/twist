@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>גביע האש | טורניר הקוסמים המשולש</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
@@ -13,13 +13,21 @@
     <source src="bg.mp4" type="video/mp4">
   </video>
 
+  <!-- מוזיקת רקע בלופ -->
+  <audio id="bg-music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
   <!-- שכבת הצללה עדינה -->
   <div class="bg-overlay"></div>
 
   <!-- סרגל עליון שקוף -->
   <header class="top-bar">
     <div class="game-title" dir="ltr">THE GOBLET OF FIRE</div>
-    <div class="progress-badge" dir="ltr">1 / 4</div>
+    <div class="top-controls">
+      <button id="music-toggle" class="music-btn" aria-label="הפעל או השתק מוזיקה">🔇 מוזיקה</button>
+      <div class="progress-badge" dir="ltr">1 / 4</div>
+    </div>
   </header>
 
   <!-- כפתור/פתק לחיץ שמרחף על המסך -->
@@ -39,13 +47,13 @@
       <p class="note-text">
         נבחרת להשתתף בטורניר גביע האש.
         <br>
-        מרגע שהאש פלטה את שמך, אין דרך חזרה.
+        מרגע שהאש הוציאה את שמך, אין דרך חזרה.
       </p>
 
       <div class="clue-box">
         <p class="clue-heading">המשימה הראשונה:</p>
         <p class="clue-text">
-          ״מה ששומר על הזהב עלול לנשוף אש״.
+          ״מה ששומר על הזהב עלול לנשוף אש״
           <br>
           מצא\י את הדרך לגנוב את הביצה מבלי להישרף.
         </p>
@@ -57,35 +65,40 @@
     </div>
   </div>
 
-  <!-- סרגל תחתון: מעקב רמזים למסך הנוכחי -->
-  <footer class="inventory-bar">
-    <div id="clues-counter" class="inventory-title">
-      רמזים שנותרו למצוא: <span id="clues-left">1</span>
-    </div>
-    <div class="inventory-slots">
-      <div id="clue-slot-1" class="slot empty">רמז מגביע האש</div>
-    </div>
-  </footer>
-
   <script>
     const openBtn = document.getElementById('open-note-btn');
     const closeBtn = document.getElementById('close-note-btn');
     const modal = document.getElementById('note-modal');
-    const cluesLeftEl = document.getElementById('clues-left');
-    const clueSlot1 = document.getElementById('clue-slot-1');
+    const bgMusic = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
 
-    let clueFound = false;
+    bgMusic.volume = 0.4; // עוצמה נעימה (40%)
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        musicBtn.textContent = '🔇 מוזיקה';
+        isPlaying = false;
+      } else {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '🔊 מוזיקה';
+          isPlaying = true;
+        }).catch(() => {});
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
 
     openBtn.addEventListener('click', () => {
       modal.classList.remove('hidden');
 
-      // עדכון הספירה רק בפעם הראשונה שמוצאים את הרמז
-      if (!clueFound) {
-        clueFound = true;
-        cluesLeftEl.textContent = '0';
-        clueSlot1.textContent = '✓ הפתק נמצא';
-        clueSlot1.classList.remove('empty');
-        clueSlot1.classList.add('found');
+      // הפעלת מוזיקה אוטומטית בלחיצה הראשונה על הפתק
+      if (!isPlaying) {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = '🔊 מוזיקה';
+          isPlaying = true;
+        }).catch(() => {});
       }
     });
 
@@ -93,6 +106,7 @@
       modal.classList.add('hidden');
     });
 
+    // סגירה בלחיצה על הרקע הכהה מחוץ לקלף
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         modal.classList.add('hidden');
